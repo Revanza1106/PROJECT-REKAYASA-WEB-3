@@ -68,8 +68,7 @@
                     
                     <!-- Avatar Foto Profil - POSISI TENGAH -->
                     <div class="profile-avatar-wrapper mb-3 d-flex justify-content-center">
-                       <img src="{{ asset('images/profile.jpg') }}" alt="Foto Profil" 
-                                class="rounded-circle profile-avatar shadow">
+                       <img src="{{ asset('images/profile.jpg') }}" alt="Foto Profil" class="rounded-circle profile-avatar shadow">
                     </div>
 
                     <!-- Nama & Status -->

@@ -8,10 +8,8 @@ Route::get('/', function () {
     return view('page.home');
 });
 
-// Halaman Profile
-Route::get('/profile', function () {
-    return view('page.profile');
-});
+// Halaman Profile (Sekarang mengarah ke MahasiswaController)
+Route::get('/profile', [MahasiswaController::class, 'index']);
 
 // Halaman About
 Route::get('/about', function () {

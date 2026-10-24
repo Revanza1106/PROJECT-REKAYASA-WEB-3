@@ -1,17 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Mengubah 'Document' menjadi wadah judul dinamis -->
-    <title>@yield('title', 'Prodi SI UNPAM')</title>
+    <title>@yield('title', 'UNPAM - Prodi SI')</title>
+
+    <!-- Panggil CSS dan JS via Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        /* Memastikan tinggi dokumen mengambil 100% tinggi layar */
+        html, body {
+            height: 100%;
+        }
+    </style>
 </head>
+<!-- Tambahkan class flexbox: d-flex flex-column min-vh-100 -->
 <body class="bg-light d-flex flex-column min-vh-100">
 
     @include('partials.header')
 
-    <main role="main">
+    <!-- Tambahkan flex-grow-1 agar main mendorong footer ke bawah -->
+    <main class="py-4 flex-grow-1">
         @yield('content')
     </main>
 

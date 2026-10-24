@@ -23,3 +23,9 @@ Route::get('/about', function () {
 
 // Halaman Mahasiswa (via Controller)
 Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
+
+Route::prefix('admin')->group(function () {
+    Route::get('/', function () {
+        return view('admin.template');
+    })->name('admin.home');
+});

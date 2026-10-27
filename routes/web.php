@@ -4,6 +4,7 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProjectController;
 use App\Models\Project;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminProjectController; // <-- TAMBAHKAN INI DI ATAS
 
 // Halaman Utama (Home)
 Route::get('/', function () {
@@ -28,4 +29,18 @@ Route::prefix('admin')->group(function () {
     Route::get('/', function () {
         return view('admin.template');
     })->name('admin.home');
+});
+
+Route::prefix('admin')->group(function () {
+    Route::get ('/dashboard', function () {
+        return view('admin.template');
+    })->name('admin.dashboard');
+});
+
+Route::prefix('admin')->group(function () {
+    Route::get('/', function () {
+        return view('admin.home');
+    })->name('admin_dashboard'); 
+
+    Route::resource('projects', AdminProjectController::class);
 });

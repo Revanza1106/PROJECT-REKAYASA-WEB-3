@@ -2,45 +2,58 @@
 
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProjectController;
-use App\Models\Project;
+use App\Http\Controllers\AdminProjectController;
+use App\Http\Controllers\Auth\AdminAuthController; // <-- SESUAIKAN KARENA DI DALAM FOLDER AUTH
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AdminProjectController; // <-- TAMBAHKAN INI DI ATAS
+
+// ... sisa rute di bawahnya
+// ==========================
+// FRONTEND ROUTES
+// ==========================
 
 // Halaman Utama (Home)
 Route::get('/', function () {
     return view('page.home');
-});
+})->name('home');
 
-// Halaman Profile (Sekarang mengarah ke MahasiswaController)
-Route::get('/profile', [MahasiswaController::class, 'index']);
+// Halaman Profile
+Route::get('/profile', [MahasiswaController::class, 'index'])->name('profile');
+
+// Halaman Projects
 Route::get('/project', [ProjectController::class, 'index'])->name('project.index');
 Route::get('/project/{id}', [ProjectController::class, 'show'])->name('project.show');
-
 
 // Halaman About
 Route::get('/about', function () {
     return view('page.about');
-});
+})->name('about');
 
-// Halaman Mahasiswa (via Controller)
+// Halaman Mahasiswa
 Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
 
-Route::prefix('admin')->group(function () {
-    Route::get('/', function () {
-        return view('admin.template');
-    })->name('admin.home');
-});
 
-Route::prefix('admin')->group(function () {
-    Route::get ('/dashboard', function () {
-        return view('admin.template');
-    })->name('admin.dashboard');
-});
+// ==========================
+// ADMIN AUTH ROUTES (Login & Logout)
+// ==========================
+Route::get('/admin/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
+Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login');
+Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
+
+// ==========================
+// ADMIN DASHBOARD & CRUD ROUTES
+// ==========================
 Route::prefix('admin')->group(function () {
+    // Halaman Utama Admin
     Route::get('/', function () {
         return view('admin.home');
-    })->name('admin_dashboard'); 
+    })->name('admin_dashboard');
 
+    // Alternatif Dashboard Admin
+    Route::get('/dashboard', function () {
+        return view('admin.template');
+    })->name('admin.dashboard');
+
+    // Resource CRUD untuk Admin Project
     Route::resource('projects', AdminProjectController::class);
 });

@@ -19,12 +19,13 @@
                         <input type="text" class="form-control" id="teknologi" name="teknologi" required>
                     </div>
 
-                    <div class="col-md-6 mb-3">
-                        <label for="status" class="form-label">Status</label>
-                        <select name="status" id="status" class="form-control" required>
-                            <option value="">Pilih Status</option>
-                            <option value="active">Active</option>
-                            <option value="archived">Archived</option>
+                    <div class="col md-6 mb-3">
+                        <label for="status" class="form-label fw-semibold">Status</label>
+                        <select name="status" id="status" class="form-select" required>
+        <                   <option value="" disabled selected>Pilih Status</option>
+                            <option value="Active" {{ old('status') == 'Active' ? 'selected' : '' }}>Active</option>
+                            <option value="In Progress" {{ old('status') == 'In Progress' ? 'selected' : '' }}>In Progress</option>
+                            <option value="Archived" {{ old('status') == 'Archived' ? 'selected' : '' }}>Archived</option>
                         </select>
                     </div>
 

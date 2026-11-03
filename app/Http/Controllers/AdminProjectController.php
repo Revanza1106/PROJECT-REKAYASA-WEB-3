@@ -7,9 +7,17 @@ use App\Models\Project;
 
 class AdminProjectController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $projects = Project::latest()->get();
+        $search = $request->input('search');
+
+        // Mengambil data dengan fitur pencarian berdasarkan title, teknologi, atau description
+        $projects = Project::when($search, function ($query, $search) {
+            return $query->where('title', 'like', "%{$search}%")
+                         ->orWhere('teknologi', 'like', "%{$search}%")
+                         ->orWhere('description', 'like', "%{$search}%");
+        })->latest()->get();
+
         return view('admin.projects.index', compact('projects'));
     }
 
@@ -24,6 +32,7 @@ class AdminProjectController extends Controller
             'title' => 'required',
             'description' => 'required',
             'teknologi' => 'required',
+            'status' => 'required|in:Active,In Progress,Archived',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
@@ -56,6 +65,7 @@ class AdminProjectController extends Controller
             'title' => 'required',
             'description' => 'required',
             'teknologi' => 'required',
+            'status' => 'required|in:Active,In Progress,Archived',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 

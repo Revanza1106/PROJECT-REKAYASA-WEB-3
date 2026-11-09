@@ -6,7 +6,6 @@ use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\Auth\AdminAuthController; // <-- SESUAIKAN KARENA DI DALAM FOLDER AUTH
 use Illuminate\Support\Facades\Route;
 
-// ... sisa rute di bawahnya
 // ==========================
 // FRONTEND ROUTES
 // ==========================
@@ -53,6 +52,9 @@ Route::prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.template');
     })->name('admin.dashboard');
+
+    // Rute Cetak PDF (Diletakkan SEBELUM resource projects agar terbaca dengan benar)
+    Route::get('/projects/pdf', [AdminProjectController::class, 'cetakPdf'])->name('admin.projects.pdf');
 
     // Resource CRUD untuk Admin Project
     Route::resource('projects', AdminProjectController::class);

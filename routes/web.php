@@ -3,7 +3,7 @@
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\AdminProjectController;
-use App\Http\Controllers\Auth\AdminAuthController; // <-- SESUAIKAN KARENA DI DALAM FOLDER AUTH
+use App\Http\Controllers\Auth\AdminAuthController;
 use Illuminate\Support\Facades\Route;
 
 // ==========================
@@ -34,7 +34,11 @@ Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
 // ==========================
 // ADMIN AUTH ROUTES (Login & Logout)
 // ==========================
-Route::get('/admin/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
+// Mendukung akses lewat /login maupun /admin/login agar tidak 404
+Route::get('/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AdminAuthController::class, 'login']);
+
+Route::get('/admin/login', [AdminAuthController::class, 'showLoginForm']);
 Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login');
 Route::post('/admin/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 

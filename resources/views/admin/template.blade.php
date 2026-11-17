@@ -8,6 +8,9 @@
     
     <!-- Memuat CSS & JS utama menggunakan Vite (Bootstrap & dependensi dari NPM) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        const API_TOKEN = "{{ session('api_token') }}";
+    </script>
 </head>
 
 <style>
@@ -146,9 +149,12 @@
                             <small>{{ Auth::user()->email ?? '' }}</small>
                         </li>
                         <li>
-                            <form method="POST" action="{{ route('admin.logout') }}">
+                            <form action="{{ route('admin.logout') }}" method="POST" class="m-0">
                                 @csrf
-                                <button type="submit" class="dropdown-item">Logout</button>
+                                <button type="submit" class="dropdown-item text-danger d-flex align-items-center py-2">
+                                    <i class="fas fa-sign-out-alt mr-2" style="width: 20px;"></i> 
+                                    <span>Logout</span>
+                                </button>
                             </form>
                         </li>
                     </ul>

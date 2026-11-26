@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\api\UserController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\AdminProjectController;
@@ -56,6 +57,9 @@ Route::prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.template');
     })->name('admin.dashboard');
+
+    // Halaman Admin Users
+    Route::get('/users', [UserController::class, 'viewUsers'])->name('admin.users');
 
     // Rute Cetak PDF (Diletakkan SEBELUM resource projects agar terbaca dengan benar)
     Route::get('/projects/pdf', [AdminProjectController::class, 'cetakPdf'])->name('admin.projects.pdf');

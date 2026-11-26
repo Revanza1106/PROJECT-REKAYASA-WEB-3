@@ -5,12 +5,26 @@ namespace App\Http\Controllers\api;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
-class usercontroller extends Controller
+class UserController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public function viewUsers()
+    {
+        return view('admin.users');
+    }
+
+    public function getData()
+    {
+        $users = User::all();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Data user berhasil diambil.',
+            'data' => $users,
+        ], 200);
+    }
+
     public function index()
     {
         $users = User::all();
@@ -22,9 +36,6 @@ class usercontroller extends Controller
         ], 200);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $validate = $request->validate([
@@ -35,7 +46,7 @@ class usercontroller extends Controller
             'address' => 'nullable|string',
             'role' => 'nullable|string',
         ]);
-        
+
         $validate['password'] = bcrypt($validate['password']);
 
         $user = User::create($validate);
@@ -47,9 +58,6 @@ class usercontroller extends Controller
         ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
         try {
@@ -69,25 +77,30 @@ class usercontroller extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
         try {
             $user = User::findOrFail($id);
 
             $validate = $request->validate([
-                'name' => 'sometimes|required|string|max:255',
-                'email' => 'sometimes|required|string|email|max:255|unique:users,email,' . $user->id,
-                'password' => 'sometimes|required|string|min:8',
+                'name' => 'required|string|max:255',
+                'email' => [
+                    'required',
+                    'string',
+                    'email',
+                    'max:255',
+                    Rule::unique('users')->ignore($user->id),
+                ],
+                'password' => 'nullable|string|min:8',
                 'phone' => 'nullable|string',
                 'address' => 'nullable|string',
                 'role' => 'nullable|string',
             ]);
 
-            if (isset($validate['password'])) {
-                $validate['password'] = bcrypt($validate['password']);
+            if ($request->filled('password')) {
+                $validate['password'] = bcrypt($request->password);
+            } else {
+                unset($validate['password']);
             }
 
             $user->update($validate);
@@ -97,18 +110,21 @@ class usercontroller extends Controller
                 'message' => 'User berhasil diperbarui.',
                 'data' => $user,
             ], 200);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->validator->errors()->first() ?? 'Validasi gagal.',
+                'errors' => $e->errors(),
+            ], 422);
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Data user tidak ditemukan.',
+                'message' => 'Gagal memperbarui user.',
                 'error' => $e->getMessage(),
-            ], 404);
+            ], 500);
         }
-    } 
+    }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         try {

@@ -10,5 +10,6 @@ Route::post('/register', [AdminAuthController::class, 'register']);
 Route::apiResource('users', UserController::class);
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user-list', [UserController::class, 'getData'])->name('list-users');
     Route::post('/logout', [AdminAuthController::class, 'logoutApi']);
 });

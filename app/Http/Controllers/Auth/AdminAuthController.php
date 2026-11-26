@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Validator;
 class AdminAuthController extends Controller
 {
     // ==================== AUTH WEB ADMIN ====================
-    
+
     public function showLoginForm()
     {
         return view('admin.auth.login');
@@ -28,6 +28,35 @@ class AdminAuthController extends Controller
 
         if (Auth::guard('admin')->attempt($credentials)) {
             $request->session()->regenerate();
+
+            /** @var \App\Models\User $user */
+            $user = Auth::guard('admin')->user();
+
+            // Hapus token lama
+            $user->tokens()->delete();
+
+            // Buat token baru
+            $token = $user->createToken('auth_token')->plainTextToken;
+
+            // Simpan token ke session
+            session(['api_token' => $token]);
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => 'Login berhasil.',
+                    'access_token' => $token,
+                    'token_type' => 'Bearer',
+                    'user' => [
+                        'id' => $user->id,
+                        'name' => $user->name,
+                        'email' => $user->email,
+                        'phone' => $user->phone,
+                        'address' => $user->address,
+                        'role' => $user->role,
+                    ],
+                ]);
+            }
+
             return redirect()->intended(route('admin.dashboard'));
         }
 
@@ -59,7 +88,7 @@ class AdminAuthController extends Controller
         if ($validatedData->fails()) {
             return response()->json(['errors' => $validatedData->errors()], 422);
         }
-        
+
         try {
             $user = User::create([
                 'name' => $request->name,
@@ -76,7 +105,6 @@ class AdminAuthController extends Controller
                 'access_token' => $token,
                 'token_type' => 'Bearer',
             ], 201);
-            
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
